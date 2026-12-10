@@ -1,0 +1,88 @@
+#ifndef CHUNKYCL_WATER_TEST_H
+#define CHUNKYCL_WATER_TEST_H
+#include "octree.h"
+
+// Occupancy-only water octree. All water blocks are full voxels in this first test.
+// Use the same local coordinates, slab clipping and robust leaf stepping as Test 2.
+// Track the first entry through a horizontal water surface as well as total wet length.
+float Water_trace(Octree tree, Ray ray, float maxT, float* topEntry) {
+    *topEntry = HUGE_VALF;
+    bool seenWater = false;
+    if (tree.treeData[0] == 0 || maxT <= 0.0f) return 0.0f;
+    int depth = tree.depth;
+    float size = (float)(1 << depth);
+    float nearT = 0.0f, farT = maxT;
+    if (!Octree_axisInterval(ray.origin.x,ray.direction.x,size,&nearT,&farT) ||
+        !Octree_axisInterval(ray.origin.y,ray.direction.y,size,&nearT,&farT) ||
+        !Octree_axisInterval(ray.origin.z,ray.direction.z,size,&nearT,&farT)) return 0.0f;
+    float t = nearT, length = 0.0f;
+    int limit = 3 * min(1 << depth,8192) + 3;
+    for (int i=0; i<limit && t<farT; ++i) {
+        float pad = fmax(OFFSET,8.0f*FLT_EPSILON*fmax(size,fabs(t)));
+        float probe = fmin(t+pad,t+(farT-t)*0.5f);
+        int3 bp = intFloorFloat3(fma(ray.direction,(float3)(probe),ray.origin));
+        int3 lv = bp >> depth;
+        if (lv.x!=0 || lv.y!=0 || lv.z!=0) break;
+        int level=depth, data=tree.treeData[0];
+        while(data>0) {
+            --level;
+            lv=1 & (bp >> level);
+            data=tree.treeData[data+((lv.x<<2)|(lv.y<<1)|lv.z)];
+        }
+        lv=bp >> level;
+        float3 lo=convert_float3(lv << level), hi=convert_float3((lv+1)<<level);
+        float exitT=fmin(Octree_axisExit(ray.origin.x,ray.direction.x,lo.x,hi.x),
+                         fmin(Octree_axisExit(ray.origin.y,ray.direction.y,lo.y,hi.y),
+                              Octree_axisExit(ray.origin.z,ray.direction.z,lo.z,hi.z)));
+        float end=fmin(farT,exitT);
+        if(data==-1 && end>t) {
+            if (!seenWater) {
+                seenWater = true;
+                // Compare the exact top-plane entry distance, not the offset probe.
+                if (ray.direction.y < -1.0e-6f) {
+                    float topT = (hi.y-ray.origin.y)/ray.direction.y;
+                    float tol = 16.0f*FLT_EPSILON*fmax(size,fabs(t));
+                    if (topT >= 0.0f && fabs(topT-t) <= tol && topT < farT)
+                        *topEntry = topT;
+                }
+            }
+            length += end-t;
+        }
+        if(end>=farT) break;
+        t=fmax(exitT,nextafter(probe,HUGE_VALF));
+    }
+    return length;
+}
+
+// Water-air Fresnel approximation (IOR 1.333). Flat, full-block surface.
+float Water_fresnel(float cosTheta) {
+    float x = 1.0f-clamp(cosTheta,0.0f,1.0f);
+    return 0.02037f + 0.97963f*x*x*x*x*x;
+}
+
+// A deliberately approximate, straight-ray transmission + water-colour blend.
+// Refraction, water levels, waves and biome tint are not implemented.
+float Water_transmission(float length, float opacity, float visibility) {
+    if(length<=0.0f) return 1.0f;
+    // Fade the opacity contribution in over the first block, avoiding hard edges
+    // on rays grazing a water voxel or hitting submerged geometry very close by.
+    return (1.0f-opacity*clamp(length,0.0f,1.0f))*exp(-length/fmax(visibility,0.01f));
+}
+// Approximate multi-frequency wave slopes; respect Still water and Simplex controls.
+float3 Water_normal(float3 pos, __global const float* settings) {
+    float2 slope=(float2)(0.0f);
+    float f=settings[9], a=settings[10];
+    for(int i=0;i<(int)settings[11];i++) {
+        float phase=settings[12]+(float)i*2.13f;
+        float2 u=(float2)(0.8f,0.6f), v=(float2)(-0.37f,0.929f);
+        slope+=a*2.0f*(u*cos(dot(pos.xz,u)*f+phase)+v*cos(dot(pos.xz,v)*f*1.37f-phase));
+        f*=2.0f; a*=0.5f;
+    }
+    return normalize((float3)(slope.x,1.0f,slope.y));
+}
+float3 Water_reflect(float3 direction,float3 normal) {
+    float3 reflected=direction-2.0f*dot(direction,normal)*normal;
+    if(reflected.y<=0.0f || dot(direction,normal)>=0.0f) reflected=(float3)(direction.x,-direction.y,direction.z);
+    return normalize(reflected);
+}
+#endif

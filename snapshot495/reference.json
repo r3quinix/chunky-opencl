@@ -1,0 +1,50 @@
+{
+  "test2": {
+    "archive_sha256": "341f8be4973da852b67ad11c854a78653f6c9cb28008c0ba6efd415074014bc8",
+    "entries_sha256": "ea9cd2cb5dc98d6d4dd9b9bd6731a3ab079265f254f32788329bffebc693056a"
+  },
+  "water-test1": {
+    "archive_sha256": "2fb8ac62c3f455ee85c5ae081a05adfed2a1ac3886df89bd2ebb23a1133eae8c",
+    "entries_sha256": "490efceda9cbc0e254940cb42171635e699c9c974af6a33dc9e4b2047fddf2dd"
+  },
+  "water-test2": {
+    "archive_sha256": "6cd5c836b75f9a9f81614885dbea9d05a4fe14379e9dd120a10fc69cffa57509",
+    "entries_sha256": "1eaf337d4784b21af72af27fb11e735f3df6139d5b34a218241f3b44e6af1acd"
+  },
+  "water-test4": {
+    "archive_sha256": "da20970069085323c629d3a47d31b4c3751efd97216899c56393981bfc93004e",
+    "entries_sha256": "9369fbe2eb10b84906fea518b03d43140f10d6a24cfac4e36d2052bba62c0b35"
+  },
+  "water-test5": {
+    "archive_sha256": "5250234a8a0293c23432629d6b08bdf853c2b582bf5f0a02b8caba93cb605e68",
+    "entries_sha256": "c4aefbedf6318d0463e5293fcd4b618199da45087becf20c961a50fcc808cbf3"
+  },
+  "lighting-test1": {
+    "archive_sha256": "5801d42f8caf9e592d5eae726b56ed828c3db8d746a44d723f4ce1c37fe83862",
+    "entries_sha256": "64799b3268fc098a41fa8dd3a2e481676e5d3cb57839b3423bfcd4fe1190f569"
+  },
+  "lighting-test2": {
+    "archive_sha256": "3a0a8205ac1adbde55dd14c1418887a201370eda7f8b374a3b466758375e0e0b",
+    "entries_sha256": "51008cfef29710d80d88f9fea5ccb311ec38cad8801847e9788c0243a041671a"
+  },
+  "glass-test1": {
+    "archive_sha256": "4cdae03874a4c523aebdd588726308bf7fb4e9b372b9c52bef8aa1ec50af0b92",
+    "entries_sha256": "6acebd799973e036004ac673dfaa034e8de18899818c52c2875fed749f77e143"
+  },
+  "glass-test2": {
+    "archive_sha256": "fb1e83ee35f8b4c3a21b81408b8caecf5621c2606fcd5e1c73cffe7ef254e716",
+    "entries_sha256": "77d329fb663f683b70153b4f3a9770c49b57d1702143f8d6d9f831299b90a359"
+  },
+  "0.4.0-rc1": {
+    "archive_sha256": "1c1bcd270250b85f09b91234ed24d6fb5410952b872175ae7fcdab90f549fb54",
+    "entries_sha256": "60d16056fa20bb2142ced478bea475b042a6cafdb28622930cfdb3f0ef49f7ce"
+  },
+  "0.4.0-rc2": {
+    "archive_sha256": "612c0512bf5c57114cbf458133a0868bbc736a1b4d5018499dc43d75fe9c9d61",
+    "entries_sha256": "ea8f1392e87e07b38cff003f3cddcddc91838035fb57da4fb3a9e760055132ed"
+  },
+  "final": {
+    "archive_sha256": "ebb44821f65c3060d8d63f9807841bd7d001c4ef38224d81f509cea32367eb5d",
+    "entries_sha256": "c603cbdbb941bcf41eab82768a5eaba30188d64a17ea93a2e2cee67ff4a9e3c2"
+  }
+}

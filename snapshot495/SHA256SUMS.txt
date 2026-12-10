@@ -1,0 +1,16 @@
+e28d5c0e1910012e4e5a22520d2c6016da73a3c0432625469c81d657fd4dc426  chunky-core-2.5.0-SNAPSHOT.495.g5acb6c2.jar
+d03af8ba385ce325f95e05467c251c80e1ed8ab851eebe06a4d46d9c60d6ad02  chunky-opencl-0.3.0.jar
+596072aa59cf332d9761b674e430671a5a95eace8456b77342a5f5592cb13867  chunky-opencl-0.3.1-snapshot495-test1.jar
+341f8be4973da852b67ad11c854a78653f6c9cb28008c0ba6efd415074014bc8  chunky-opencl-0.3.1-snapshot495-test2.jar
+fb1e83ee35f8b4c3a21b81408b8caecf5621c2606fcd5e1c73cffe7ef254e716  chunky-opencl-0.3.10-snapshot495-glass-test2.jar
+2fb8ac62c3f455ee85c5ae081a05adfed2a1ac3886df89bd2ebb23a1133eae8c  chunky-opencl-0.3.2-snapshot495-water-test1.jar
+6cd5c836b75f9a9f81614885dbea9d05a4fe14379e9dd120a10fc69cffa57509  chunky-opencl-0.3.3-snapshot495-water-test2.jar
+d35a7607710f0111aa72840f92cd8cbf6c328a315e6818886441810022ae2258  chunky-opencl-0.3.4-snapshot495-water-test3.jar
+da20970069085323c629d3a47d31b4c3751efd97216899c56393981bfc93004e  chunky-opencl-0.3.5-snapshot495-water-test4.jar
+5250234a8a0293c23432629d6b08bdf853c2b582bf5f0a02b8caba93cb605e68  chunky-opencl-0.3.6-snapshot495-water-test5.jar
+5801d42f8caf9e592d5eae726b56ed828c3db8d746a44d723f4ce1c37fe83862  chunky-opencl-0.3.7-snapshot495-lighting-test1.jar
+3a0a8205ac1adbde55dd14c1418887a201370eda7f8b374a3b466758375e0e0b  chunky-opencl-0.3.8-snapshot495-lighting-test2.jar
+4cdae03874a4c523aebdd588726308bf7fb4e9b372b9c52bef8aa1ec50af0b92  chunky-opencl-0.3.9-snapshot495-glass-test1.jar
+1c1bcd270250b85f09b91234ed24d6fb5410952b872175ae7fcdab90f549fb54  chunky-opencl-0.4.0-snapshot495-rc1.jar
+612c0512bf5c57114cbf458133a0868bbc736a1b4d5018499dc43d75fe9c9d61  chunky-opencl-0.4.0-snapshot495-rc2.jar
+ebb44821f65c3060d8d63f9807841bd7d001c4ef38224d81f509cea32367eb5d  chunky-opencl-0.4.0-snapshot495.jar
