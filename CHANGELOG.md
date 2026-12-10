@@ -1,5 +1,9 @@
 # Changelog (snapshot 495 fork)
 
+## 0.4.1 Export Test 1 — experimental, on main
+
+Fix stale editable-scene SPP during right-click OIDN export by reading the protected render-manager buffer. User verified paused context-menu export, side-panel export, ordinary PNG and matching results. Completed-render export without manual pause and resuming after export are not yet verified. Reaching target SPP may leave the UI reporting active rendering; manually pause before exporting. No rendering kernel changes. Stable 0.4.0 remains the rollback baseline.
+
 ## 0.4.0 — stable local baseline
 
 Metadata-only promotion of validated RC2. All 172 non-metadata archive entries unchanged. User passed all eight functional tests; A3 rendering previously validated. Performance comparisons pending.

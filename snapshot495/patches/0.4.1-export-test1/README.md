@@ -18,3 +18,7 @@ Eight mock render-manager checks verify protected SPP access, snapshot copying, 
 ## User acceptance
 
 Pause at 32 SPP, export through both routes at the same settings, compare images and console diagnostics. Repeat after target SPP is reached. Verify ordinary PNG and resuming the render. Verify preview/no-sample export refuses with an appropriate error. If the new buffer check rejects a valid paused render, provide the exact message and use the Denoising tab as a workaround. Do not promote before user validation.
+
+## User acceptance update
+
+Passed: right-click export on paused render, side-panel denoised export, ordinary PNG, matching denoising results. Not tested: completed-render export without manual pause, resuming rendering after export. User reports target SPP can be reached while export still requires manually clicking Pause. This remains a completion-state issue; do not mark fully validated or remove the pause guard without checking that the HDR buffer is final. No additional binary changes in this documentation update.

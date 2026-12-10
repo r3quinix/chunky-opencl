@@ -8,6 +8,8 @@
 
 ## Working method
 
+- Owner instruction: commit future changes directly to `main` in this fork; do not create feature branches or pull requests unless explicitly requested. Use small commits, preserve rollback points, and distinguish experimental builds from stable releases. Never force-push or publish upstream without approval.
+
 1. Read README, release notes, changelog, and relevant stage README/build/tests. Identify the exact classes and kernel ABI before making changes. Keep experimental changes isolated; preserve known-good rendering and export paths.
 2. Do not silently change unrelated settings, ray depth, tone mapping, reflection models, or renderer sampling. Work in small versioned releases and document assumptions, trade-offs and remaining limitations. Ask before broad architectural changes or publishing upstream PRs/releases.
 3. Verify SHA-256 of original inputs. Historical scripts check exact prior JAR hashes; rebuild.py checks per-entry content fingerprints and adjusts only the trusted derived input hash in a temporary working copy. Never disable checks for arbitrary JARs. Do not overwrite original inputs. Keep previous working JAR outside the active plugin directory.
@@ -15,6 +17,10 @@
 5. Compare JAR entries and check ZIP integrity; run applicable test.sh scripts and Java unit/regression tests. For metadata-only releases assert all executable entries unchanged. Do not claim tests not run.
 6. Test CPU vs GPU with identical loaded chunks, camera, sky, exposure/tone mapping, water, ray depth, and fresh samples. Compare parallel and perspective preview/path tracing, cloud shadows/reflections, water glints, foliage, glass/tinted shadows, emitters, sky, fireflies, sharpness, SPP and timing. Test normal/denoised exports at 32 SPP and A3 (4961x3508). Record GPU driver, heap/VRAM, CPU branch/thread count. Equal SPP is not equal work; benchmark time to similar quality.
 7. Preserve GPLv3, upstream credits and third-party notices; do not commit personal worlds, scene files, credentials, local absolute paths, OIDN binaries or unnecessary generated files. Keep user-controlled source and build notes in the fork. No upstream push without explicit request.
+
+## Current export hotfix
+
+- 0.4.1 Export Test 1 is on main as an experimental follow-up to stable 0.4.0. User confirmed paused context-menu export, side-panel export, ordinary PNG and matching denoised images. Completed-render export without manual pause and resuming after export remain unvalidated. Both routes currently require explicit PAUSED state for UI export; target SPP can be reached while the interface still reports RENDERING. Pause manually without discarding samples. Investigate completion state and final HDR buffer publication before relaxing the guard. Keep the existing paused path working.
 
 ## Implementation map
 

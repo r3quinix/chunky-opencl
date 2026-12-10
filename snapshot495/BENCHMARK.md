@@ -32,3 +32,7 @@ The user reported a 1400 × 990, 512 SPP comparison: CPU 551 s, GPU 128 s, OIDN 
 - Nominal pixel-sample throughput: CPU 1.29 M/s; GPU 5.54 M/s.
 
 Single user-reported comparison, not a repeated or independently reproduced benchmark. CPU thread/branch counts, OIDN device and blend, peak VRAM, exact scene settings, export overhead and image-quality equivalence were not reported with this timing. The results should not be extrapolated to other scenes or presented as a quality-matched speedup.
+
+## Updated timing — 0.4.1 Export Test 1
+
+The user subsequently updated the GPU render time to **28 s**. Assuming this refers to the same 1400 × 990, 512 SPP benchmark and CPU reference of 551 s, that is 19.68× equal-SPP speedup, 94.92% less render time and 25.34 million nominal pixel-samples/s. If OIDN remains 2 s, GPU render plus denoising is 30 s (18.37× versus CPU render alone). The denoising time was not re-reported for this run. Retain the original 128 s measurement above; the reason for the timing difference is unknown. The hotfix did not modify rendering code, so do not attribute the speedup to it. Confirm fresh samples, matched scene/settings, timing basis, renderer, target SPP and repeatability before using the new number as a representative benchmark.
