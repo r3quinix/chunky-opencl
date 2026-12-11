@@ -1,8 +1,8 @@
 # Changelog (snapshot 495 fork)
 
-## 0.4.1 Mob Compatibility Test 1 — experimental
+## 0.4.1 Mob Compatibility Test 1 — owner validated
 
-Fix inherited field lookup for companion Modded Assets Scene subclasses. Original NoSuchFieldException reproduced and ten reflection regression checks passed. Only two field lookup call sites, a helper and plugin metadata changed; 171 remaining archive entries unchanged. No kernel or OIDN changes. Live GPU and preview verification pending.
+Fix inherited field lookup for companion Modded Assets Scene subclasses. Original NoSuchFieldException reproduced and ten reflection regression checks passed. Only two field lookup call sites, a helper and plugin metadata changed; 171 remaining archive entries unchanged. No kernel or OIDN changes. Owner subsequently passed all fourteen paired live checks with Modded Assets 0.2.0 Mob Test 2, including GPU rendering without exceptions, responsive previews and OIDN export. No obvious issues reported.
 
 ## 0.4.1 Export Test 1 — experimental, on main
 

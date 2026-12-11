@@ -31,3 +31,7 @@
 ## Mob scene compatibility
 
 - The Modded Assets 0.2.0 Mob Test 1 custom Scene subclass triggered OpenCL `NoSuchFieldException: entities` in AbstractSceneLoader. `Reflection.getFieldValue` and nullable counterpart now resolve nearest declarations through the class hierarchy in patch `0.4.1-mob-compat-test1`. Preserve missing/type/null behavior and all other code. Required companion for Mob Test 2 when its mob scene factory is active. Original exception reproduced, ten synthetic reflection checks passed, 171 other entries unchanged; full live GPU/preview/scene test pending. Rollback disable mobs and use 0.4.1 Export Test 1 or stable 0.4.0. Do not claim animal support validated yet.
+
+## Mob compatibility acceptance — 2026-12-11
+
+- Owner passed all 14 paired live checks using OpenCL 0.4.1 Mob Compatibility Test 1 and Modded Assets 0.2.0 Mob Test 2. GPU rendering without exceptions, responsive CPU/GPU previews, three imported adult animals, scene save/reopen and deduplication, existing armour/blocks and OIDN all passed. No obvious issues reported. Use this exact paired build as the current validated rollback point for mob scenes; retain previous non-mob baselines. No executable changes in acceptance update. Automatic completed-render export without manually pausing and resumed rendering after export are still separate unverified issues. Do not modify renderer for catalogue expansion without evidence of a specific need.
