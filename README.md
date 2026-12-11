@@ -34,3 +34,7 @@ Approximate water/biome geometry and lighting, no full optical refraction or cau
 ## Copyright and licence
 
 ChunkyCL copyright (c) 2021–2024 ThatRedox and contributors. Modifications distributed under GPLv3; see [LICENSE](LICENSE). Preserve upstream notices and third-party terms. Uses [Chunky](https://github.com/chunky-dev/chunky), [JOCL](http://www.jocl.org/), and OpenCL headers from [LLVM](https://llvm.org). Optional external [Intel Open Image Denoise](https://github.com/RenderKit/oidn) is separately installed and licensed; it is not bundled.
+
+## Experimental mob compatibility patch
+
+If using Chunky Modded Assets 0.2.0 Mob Test 2 with the mob scene factory enabled, install [0.4.1 Mob Compatibility Test 1](snapshot495/patches/0.4.1-mob-compat-test1/README.md). Earlier OpenCL builds fail on inherited scene fields. This companion is based on Export Test 1; all kernels and denoising code unchanged. Live GPU testing pending.

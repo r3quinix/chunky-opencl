@@ -1,5 +1,9 @@
 # Changelog (snapshot 495 fork)
 
+## 0.4.1 Mob Compatibility Test 1 — experimental
+
+Fix inherited field lookup for companion Modded Assets Scene subclasses. Original NoSuchFieldException reproduced and ten reflection regression checks passed. Only two field lookup call sites, a helper and plugin metadata changed; 171 remaining archive entries unchanged. No kernel or OIDN changes. Live GPU and preview verification pending.
+
 ## 0.4.1 Export Test 1 — experimental, on main
 
 Fix stale editable-scene SPP during right-click OIDN export by reading the protected render-manager buffer. User verified paused context-menu export, side-panel export, ordinary PNG and matching results. Completed-render export without manual pause and resuming after export are not yet verified. Reaching target SPP may leave the UI reporting active rendering; manually pause before exporting. No rendering kernel changes. Stable 0.4.0 remains the rollback baseline.
